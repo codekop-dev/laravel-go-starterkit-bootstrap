@@ -96,6 +96,14 @@ body {
     background: #eef2ff;
     color: #4338ca;
     font-weight: 600;
+    object-fit: cover;
+    flex: 0 0 auto;
+}
+
+.avatar-preview {
+    width: 4.25rem;
+    height: 4.25rem;
+    font-size: 1.5rem;
 }
 
 .admin-layout {

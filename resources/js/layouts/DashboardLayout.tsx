@@ -4,10 +4,11 @@ import { useEffect, useState } from 'react';
 
 interface DashboardLayoutProps {
     name: string;
+    avatar?: string;
     children: ReactNode;
 }
 
-export function DashboardLayout({ name, children }: DashboardLayoutProps) {
+export function DashboardLayout({ name, avatar = '', children }: DashboardLayoutProps) {
     const logout = useForm({});
     const [sidebarVisible, setSidebarVisible] = useState(true);
     const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -56,7 +57,11 @@ export function DashboardLayout({ name, children }: DashboardLayoutProps) {
                     <span>Laravel Go</span>
                 </Link>
                 <div className="sidebar-user">
-                    <span className="account-avatar">{name.slice(0, 1).toUpperCase()}</span>
+                    {avatar ? (
+                        <img className="account-avatar" src={avatar} alt="" />
+                    ) : (
+                        <span className="account-avatar">{name.slice(0, 1).toUpperCase()}</span>
+                    )}
                     <div className="min-w-0">
                         <div className="fw-semibold text-truncate">{name}</div>
                         <div className="sidebar-user-caption">Signed in</div>
@@ -99,7 +104,13 @@ export function DashboardLayout({ name, children }: DashboardLayoutProps) {
                             aria-haspopup="true"
                             onClick={() => setProfileDropdownOpen((open) => !open)}
                         >
-                            <span className="account-avatar account-avatar-sm">{name.slice(0, 1).toUpperCase()}</span>
+                            {avatar ? (
+                                <img className="account-avatar account-avatar-sm" src={avatar} alt="" />
+                            ) : (
+                                <span className="account-avatar account-avatar-sm">
+                                    {name.slice(0, 1).toUpperCase()}
+                                </span>
+                            )}
                             <span className="small d-none d-sm-inline">{name}</span>
                             <i className="bi bi-chevron-down small" aria-hidden="true" />
                         </button>

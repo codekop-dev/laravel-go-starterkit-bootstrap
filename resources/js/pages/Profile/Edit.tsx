@@ -1,6 +1,7 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
 import { FlashNotice } from '../../components/FlashNotice';
+import { AvatarUpload } from '../../components/AvatarUpload';
 import { SubmitButton } from '../../components/SubmitButton';
 import { TextField } from '../../components/TextField';
 import { DashboardLayout } from '../../layouts/DashboardLayout';
@@ -9,19 +10,20 @@ interface Props {
     user: {
         name: string;
         email: string;
+        avatar: string;
     };
 }
 
 export default function EditProfile({ user }: Props) {
-    const form = useForm({ name: user.name, email: user.email });
+    const form = useForm({ name: user.name, email: user.email, avatar: null as File | null });
 
     function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        form.put('/profile');
+        form.put('/profile', { forceFormData: true });
     }
 
     return (
-        <DashboardLayout name={user.name}>
+        <DashboardLayout name={user.name} avatar={user.avatar}>
             <Head title="Edit profile" />
             <div className="profile-page-header d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 mb-4">
                 <div>
@@ -36,7 +38,7 @@ export default function EditProfile({ user }: Props) {
                         </ol>
                     </nav>
                     <h1 className="h3 fw-semibold mb-1">Edit profile</h1>
-                    <p className="text-secondary mb-0">Manage the name and email address on your account.</p>
+                    <p className="text-secondary mb-0">Manage your profile photo, name, and email address.</p>
                 </div>
                 <Link className="btn btn-outline-secondary btn-sm" href="/dashboard">
                     <i className="bi bi-arrow-left me-1" aria-hidden="true" /> Back to dashboard
@@ -58,6 +60,12 @@ export default function EditProfile({ user }: Props) {
                 <div className="card-body p-4">
                     <FlashNotice />
                     <form onSubmit={submit}>
+                        <AvatarUpload
+                            currentUrl={user.avatar}
+                            file={form.data.avatar}
+                            error={form.errors.avatar}
+                            onChange={(file) => form.setData('avatar', file)}
+                        />
                         <div className="row g-3">
                             <div className="col-12 col-md-6">
                                 <TextField

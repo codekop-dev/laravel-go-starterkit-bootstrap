@@ -6,12 +6,13 @@ interface Props {
     user: {
         name: string;
         email: string;
+        avatar: string;
     };
 }
 
 export default function Dashboard({ user }: Props) {
     return (
-        <DashboardLayout name={user.name}>
+        <DashboardLayout name={user.name} avatar={user.avatar}>
             <Head title="Dashboard" />
             <header className="mb-4 mb-lg-5">
                 <p className="small text-primary fw-semibold mb-2">OVERVIEW</p>
@@ -27,7 +28,11 @@ export default function Dashboard({ user }: Props) {
                             <p className="small text-secondary mb-0">Your profile information</p>
                         </div>
                         <div className="d-flex align-items-center gap-3">
-                            <span className="account-avatar">{user.name.slice(0, 1).toUpperCase()}</span>
+                            {user.avatar ? (
+                                <img className="account-avatar" src={user.avatar} alt="" />
+                            ) : (
+                                <span className="account-avatar">{user.name.slice(0, 1).toUpperCase()}</span>
+                            )}
                             <Link className="btn btn-outline-primary btn-sm" href="/profile/edit">
                                 Edit profile
                             </Link>
