@@ -49,7 +49,7 @@ export default function Login() {
                 </div>
                 <SubmitButton processing={form.processing}>Sign in</SubmitButton>
             </form>
-            <p className="text-center text-secondary small mt-4 mb-0">
+            <p className="auth-switch">
                 Don&apos;t have an account? <Link href="/register">Create one</Link>
             </p>
         </AuthLayout>
