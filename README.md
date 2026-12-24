@@ -1,59 +1,126 @@
-# Laravel Go Bootstrap Starter Kit
+# Laravel for Go Starter Kit
 
-Starterkit aplikasi web dengan [Laravel for Go](https://laravel.com/go), Inertia v3, React, TypeScript, dan Bootstrap 5. Struktur ini menyediakan fondasi backend Go dan frontend berbasis komponen React.
+Starter kit aplikasi web full-stack yang menyediakan fondasi autentikasi dan pengelolaan profil. Backend ditulis dengan Go menggunakan Laravel for Go, sedangkan antarmuka dibangun dengan React, TypeScript, Inertia.js, dan Bootstrap 5.
+
+Pengguna dapat membuat akun, masuk ke aplikasi, melihat dashboard pribadi, memperbarui informasi profil dan foto, lalu keluar dengan aman. Proyek ini cocok dijadikan titik awal untuk aplikasi yang membutuhkan alur akun dan dashboard.
+
+## Tampilan aplikasi
+
+### Dashboard
+
+Dashboard menampilkan sapaan untuk pengguna, ringkasan detail akun, dan tautan untuk mengelola profil.
+
+![Tampilan dashboard](public/assets/dashboard.png)
+
+### Login
+
+Pengguna terdaftar dapat masuk menggunakan email dan kata sandi. Form menyediakan opsi untuk mengingat sesi.
+
+![Halaman login](public/assets/login.png)
+
+### Profil
+
+Pengguna dapat mengubah nama, alamat email, dan foto profil dari halaman pengaturan profil.
+
+![Halaman edit profil](public/assets/profil.png)
+
+### Registrasi
+
+Pengguna baru dapat membuat akun dengan mengisi nama, email, kata sandi, dan konfirmasi kata sandi.
+
+![Halaman registrasi](public/assets/register.png)
 
 ## Fitur
 
-- Login, registrasi, logout, dashboard, edit profil, serta notifikasi flash yang hilang otomatis.
-- Autentikasi berbasis session, validasi form, password hashing, serta pembatasan percobaan login.
-- Halaman Inertia dengan komponen React yang dapat digunakan kembali.
-- Bootstrap 5 untuk grid, form, tombol, dan komponen antarmuka, dengan layout admin navbar/sidebar/main yang terinspirasi AdminLTE.
-- MariaDB sebagai database default.
+- Registrasi akun dengan validasi nama, email unik, dan kata sandi minimal 8 karakter.
+- Login dan logout dengan autentikasi berbasis session.
+- Pembatasan percobaan login untuk membantu mencegah percobaan masuk berulang.
+- Dashboard yang menampilkan nama, email, dan foto profil pengguna.
+- Edit nama, email, dan foto profil; unggahan foto dibatasi hingga 2 MB.
+- Notifikasi status setelah registrasi, login, logout, dan penyimpanan profil.
+- Antarmuka responsif dengan layout dashboard, navbar, dan sidebar.
 
-## Memulai
+## Teknologi
 
-Siapkan Go sesuai versi di `go.mod`, Node.js sesuai `package.json`, dan MariaDB. Salin konfigurasi lalu sesuaikan koneksi database jika perlu:
+- **Backend:** Go dan Laravel for Go (`go.laravel.com`)
+- **Frontend:** React 19, TypeScript, dan Inertia.js
+- **CSS dan ikon:** Bootstrap 5 dan Bootstrap Icons
+- **Database:** MariaDB/MySQL
+- **Asset development:** Vite Plus
 
-```sh
-cp .env.example .env
+## Persyaratan
+
+- Go sesuai versi pada `go.mod`
+- Node.js sesuai versi pada `package.json`
+- MariaDB atau MySQL
+- npm
+
+## Menjalankan aplikasi
+
+1. Salin file konfigurasi lingkungan:
+
+   ```sh
+   cp .env.example .env
+   ```
+
+2. Sesuaikan konfigurasi database di `.env`. Konfigurasi bawaan menggunakan `mariadb://root@127.0.0.1/laravel`. Buat database jika belum tersedia:
+
+   ```sh
+   mariadb -uroot -e 'CREATE DATABASE laravel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;'
+   ```
+
+3. Jalankan migrasi dan pasang dependensi frontend:
+
+   ```sh
+   go run . migrate
+   npm install
+   ```
+
+4. Jalankan server aplikasi, queue worker, dan Vite dalam mode pengembangan:
+
+   ```sh
+   npm run dev
+   ```
+
+Buka alamat lokal yang ditampilkan oleh server. Pengguna dapat memulai dari halaman `/`, lalu membuka halaman berikut:
+
+| URL | Kegunaan |
+| --- | --- |
+| `/` | Halaman awal dengan tautan login dan registrasi |
+| `/register` | Membuat akun baru |
+| `/login` | Masuk ke akun |
+| `/dashboard` | Melihat dashboard setelah login |
+| `/profile/edit` | Mengubah informasi dan foto profil |
+
+## Struktur utama
+
+```text
+bootstrap/              Konfigurasi aplikasi dan layanan
+routes/                 Rute web dan API
+handlers/               Penanganan request per resource
+models/                 Model data, termasuk pengguna
+database/               Migrasi, schema, factory, dan seeder
+resources/js/pages/     Halaman Inertia React
+resources/js/components/Komponen antarmuka yang digunakan ulang
+public/assets/          Screenshot aplikasi dan aset publik
+tests/feature/          Pengujian fitur
 ```
 
-Konfigurasi default memakai `mariadb://root@127.0.0.1/laravel`. Buat databasenya:
+## Perintah pengembangan
 
 ```sh
-mariadb -uroot -e 'CREATE DATABASE laravel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;'
-```
-
-Jalankan migrasi dan pasang dependency frontend:
-
-```sh
-go run . migrate
-npm install
-```
-
-Jalankan aplikasi, queue worker, dan Vite:
-
-```sh
-npm run dev
-```
-
-Buka URL yang ditampilkan server development. Rute utama: `/login`, `/register`, `/dashboard`, dan `/profile/edit`.
-
-## Perintah
-
-```sh
-go run . route:list       # Daftar rute
-go test ./...             # Test Go
-go vet ./...              # Analisis Go
-npm run types:check       # Typecheck TypeScript
-npm run check             # Lint dan format frontend
-npm run build             # Build aset frontend
+go run . route:list       # Melihat daftar rute
+go test ./...             # Menjalankan pengujian Go
+go vet ./...              # Memeriksa kode Go
+npm run types:check       # Memeriksa tipe TypeScript
+npm run check             # Memeriksa format dan lint frontend
+npm run build             # Membuat build aset frontend
 ```
 
 ## Dokumentasi
 
 - [Laravel for Go](https://laravel.com/go/docs)
-- [Inertia](https://laravel.com/go/docs/inertia)
+- [Inertia.js](https://laravel.com/go/docs/inertia)
 - [Bootstrap 5](https://getbootstrap.com/docs/5.3/)
 
 ## Lisensi
