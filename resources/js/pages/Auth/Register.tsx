@@ -61,7 +61,7 @@ export default function Register() {
                 />
                 <SubmitButton processing={form.processing}>Create account</SubmitButton>
             </form>
-            <p className="text-center text-secondary small mt-4 mb-0">
+            <p className="auth-switch">
                 Already registered? <Link href="/login">Sign in</Link>
             </p>
         </AuthLayout>
